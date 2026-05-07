@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #010404;
+  --color-text: #E6E8E6;
+  --color-primary: #6FB03A;
+  --color-primary-hover: #58AE69;
+  --color-secondary: #31A8A8;
+  
+  --font-sans: "Outfit", sans-serif;
+  --font-secondary: "Montserrat", sans-serif;
+  --font-impact: "Bebas Neue", sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-secondary);
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sans);
+  }
+}
+
+@layer utilities {
+  .ambiental-shape {
+    border-radius: 24px 0px 24px 0px;
+  }
+  
+  .ambiental-shape-reverse {
+    border-radius: 0px 24px 0px 24px;
+  }
+
+  .glass-card {
+    background: rgba(230, 232, 230, 0.03);
+    border: 1px solid rgba(230, 232, 230, 0.08);
+    backdrop-filter: blur(12px);
+  }
+  
+  .bg-ambiental-gradient {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  }
+
+  .text-ambiental-gradient {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .grid-cartografico {
+    background-image: 
+      linear-gradient(rgba(111, 176, 58, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(49, 168, 168, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: center center;
+  }
+  
+  /* Glowing line at top to represent tech/data movement */
+  .grid-cartografico::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-primary), var(--color-secondary), transparent);
+    box-shadow: 0 0 10px var(--color-primary), 0 0 20px var(--color-secondary);
+    opacity: 0.6;
+  }
+
+  /* Highlight box for important text */
+  .highlight-box {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(111, 176, 58, 0.15), rgba(49, 168, 168, 0.15));
+    border-left: 3px solid var(--color-primary);
+    padding: 0.2em 0.5em;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(230, 232, 230, 0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-secondary);
+}
